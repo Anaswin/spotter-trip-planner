@@ -14,11 +14,11 @@ async function read(response) {
 
 export function searchPlaces(query, signal) {
   const params = new URLSearchParams({ q: query });
-  return fetch(${API_BASE}/api/geocode/?${params.toString()}, { signal }).then(read);
+  return fetch(`${API_BASE}/api/geocode/?${params.toString()}`, { signal }).then(read);
 }
 
 export function planTrip(body, signal) {
-  return fetch(${API_BASE}/api/plan/, {
+  return fetch(`${API_BASE}/api/plan/`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
