@@ -1,3 +1,4 @@
+const API_BASE = "https://spotter-trip-planner-x4fa.onrender.com";
 async function read(response) {
   let data = null;
   try {
@@ -13,11 +14,11 @@ async function read(response) {
 
 export function searchPlaces(query, signal) {
   const params = new URLSearchParams({ q: query });
-  return fetch(`/api/geocode/?${params.toString()}`, { signal }).then(read);
+  return fetch(${ API_BASE } / api / geocode /? ${ params.toString() }, { signal }).then(read);
 }
 
 export function planTrip(body, signal) {
-  return fetch("/api/plan/", {
+  return fetch(${ API_BASE } / api / plan /, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
